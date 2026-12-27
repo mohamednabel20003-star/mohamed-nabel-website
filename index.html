@@ -198,6 +198,25 @@
    <a class="wa-float" href="https://wa.me/201020913321" target="_blank" rel="noopener">WhatsApp ✦</a>
 <script>
 let lang='ar';const body=document.body;const langBtn=document.getElementById('langBtn');function setLang(next){lang=next;const en=lang==='en';body.classList.toggle('en',en);body.dir=en?'ltr':'rtl';document.documentElement.lang=lang;document.documentElement.dir=body.dir;document.querySelectorAll('[data-ar][data-en]').forEach(el=>{if(el.tagName==='INPUT'||el.tagName==='SELECT')return;el.textContent=en?el.dataset.en:el.dataset.ar});langBtn.textContent=en?'عربي':'EN';document.querySelectorAll('#eventType option').forEach((o,i)=>o.textContent=en?['Wedding','Engagement','Katb Ketab','Photo Session'][i]:['فرح / Wedding','خطوبة / Engagement','كتب كتاب / Katb Ketab','جلسة تصوير / Session'][i]);}
+let selectedPackage='';
 langBtn.addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('clientName').value.trim(),phone=document.getElementById('clientPhone').value.trim(),type=document.getElementById('eventType').value,date=document.getElementById('eventDate').value,notes=document.getElementById('notes').value.trim();const msg=lang==='ar'?`مرحباً محمد نبيل، أرغب في الاستفسار عن حجز تصوير.\nالاسم: ${name}\nرقم التواصل: ${phone}\nنوع المناسبة: ${type}\nالتاريخ: ${date||'لم يحدد بعد'}\nتفاصيل إضافية: ${notes||'لا يوجد'}`:`Hello Mohamed Nabel, I'd like to enquire about a photography booking.\nName: ${name}\nPhone: ${phone}\nEvent: ${type}\nDate: ${date||'Not set yet'}\nAdditional details: ${notes||'None'}`;window.open('https://wa.me/201020913321?text='+encodeURIComponent(msg),'_blank','noopener');});
+document.querySelectorAll('#packages .package a[href="#booking"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    selectedPackage=link.closest('.package').querySelector('h3').textContent.trim();
+  });
+});
+ document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('clientName').value.trim(),phone=document.getElementById('clientPhone').value.trim(),type=document.getElementById('eventType').value,date=document.getElementById('eventDate').value,notes=document.getElementById('notes').value.trim();const msg=lang==='ar'?`مرحباً محمد نبيل، أرغب في الاستفسار عن حجز تصوير.
+الباقة المختارة: ${selectedPackage||'لم يتم اختيار باقة'}
+الاسم: ${name}
+رقم التواصل: ${phone}
+نوع المناسبة: ${type}
+التاريخ: ${date||'لم يحدد بعد'}
+تفاصيل إضافية: ${notes||'لا يوجد'}`:`Hello Mohamed Nabel, I'd like to enquire about a photography booking.
+Selected package: ${selectedPackage||'No package selected'}
+Name: ${name}
+Phone: ${phone}
+Event: ${type}
+Date: ${date||'Not set yet'}
+Additional details: ${notes||'None'}`;
+window.open('https://wa.me/201020913321?text='+encodeURIComponent(msg),'_blank','noopener');});
 </script><script src="gallery-sync.js"></script></body></html>
